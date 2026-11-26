@@ -17,108 +17,112 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     id: "identity",
     title: "Identity & Systems",
-    subtitle: "Visual foundations built to hold together across print, web, and product.",
+    subtitle: "Visual and positioning foundations built to hold together across web and product.",
     services: [
       {
         name: "Branding",
         description:
-          "Naming support, typographic and color systems, wordmarks, and practical brand guidelines designed for real digital use.",
-        deliverables: ["Logo & mark suite", "Color & type tokens", "Usage guidelines"],
-        timeline: "3–6 weeks",
-        pricingReference: "From $6,500",
+          "Complete visual identity systems — primary/secondary marks, color and type tokens, and practical guidelines — or full positioning strategy + identity for rebrands.",
+        deliverables: [
+          "Logo system & asset library",
+          "Color & type token system",
+          "Brand usage guidelines",
+        ],
+        timeline: "7–10 days (strategy: 2–3 weeks)",
+        pricingReference: "From ₹25,000",
       },
     ],
   },
   {
     id: "design-development",
     title: "Design & Engineering",
-    subtitle: "Custom websites and web applications built in one unified studio workflow.",
+    subtitle: "Custom websites, storefronts, and web applications built in one unified studio workflow.",
     services: [
       {
         name: "Website design",
         description:
-          "Information architecture, wireframes, interface design, and component systems engineered for clarity and legibility.",
+          "Information architecture, wireframes, responsive UI systems, and component states engineered for clarity, contrast, and speed.",
         deliverables: ["Sitemap & wireframes", "Responsive UI system", "Interactive states"],
-        timeline: "3–5 weeks",
+        timeline: "4–7 days",
         pricingReference: "Included in web builds",
       },
       {
         name: "Website development",
         description:
-          "Semantic, type-safe production builds in Next.js and TypeScript — fast first paint, zero bloated page builders.",
-        deliverables: ["Production codebase", "SEO & metadata setup", "CMS integration"],
-        timeline: "4–8 weeks",
-        pricingReference: "From $9,500",
+          "Semantic, type-safe production builds in Next.js and TypeScript — fast first paint, clean SEO metadata, and zero bloated page builders.",
+        deliverables: ["Production codebase", "SEO & structured data", "CMS integration"],
+        timeline: "10–14 days",
+        pricingReference: "From ₹40,000",
       },
       {
         name: "Custom web applications",
         description:
-          "Purpose-built software, client portals, and internal dashboards tailored to your exact operational workflow.",
-        deliverables: ["System architecture", "Auth & database wiring", "Automated tests"],
-        timeline: "8–14 weeks",
-        pricingReference: "From $24,000",
+          "Purpose-built software, client portals, and operational tools engineered for your exact workflow — never an adapted generic template.",
+        deliverables: ["Product & system architecture", "Frontend, API & auth wiring", "Cross-browser & E2E QA"],
+        timeline: "3–5 weeks",
+        pricingReference: "From ₹1,10,000",
       },
       {
         name: "Portfolio & business websites",
         description:
-          "Authoritative multi-page sites for studios, advisories, and growing companies where credibility is the primary product.",
+          "Custom 5–12 page sites for studios, advisories, and growing teams replacing generic templates with durable credibility.",
         deliverables: ["5–12 custom pages", "Self-managed CMS", "WCAG AA verification"],
-        timeline: "5–8 weeks",
-        pricingReference: "From $9,500",
+        timeline: "10–14 days",
+        pricingReference: "From ₹40,000",
       },
       {
         name: "Landing pages",
         description:
-          "Focused single-purpose pages structured around one clear decision and fast conversion without visual noise.",
-        deliverables: ["Copy hierarchy", "Responsive build", "Form & analytics wiring"],
-        timeline: "2–3 weeks",
-        pricingReference: "From $3,200",
+          "One focused single-purpose page structured around a clear decision — built for launches, waitlists, or targeted campaigns.",
+        deliverables: ["Copy structure review", "Mobile-first build", "Validated lead integration"],
+        timeline: "3–4 days",
+        pricingReference: "From ₹14,000",
       },
       {
         name: "E-commerce",
         description:
-          "Headless and custom storefronts built around product photography, clean cart state, and frictionless checkout.",
-        deliverables: ["Custom storefront", "Checkout integration", "Performance budget"],
-        timeline: "8–12 weeks",
-        pricingReference: "From $16,000",
+          "Custom storefronts engineered around your product photography, resilient cart/checkout state, and strict pre-launch performance budgets.",
+        deliverables: ["Custom storefront build", "Checkout & payment wiring", "Inventory workflow setup"],
+        timeline: "2–3 weeks",
+        pricingReference: "From ₹65,000",
       },
       {
         name: "Website redesign",
         description:
-          "Rebuilding an existing property from the ground up while preserving hard-won search equity and URL structure.",
+          "Rebuilding an existing property from the ground up while preserving hard-won search equity and clean URL redirects.",
         deliverables: ["Audit & redirect map", "New design system", "Zero-downtime launch"],
-        timeline: "5–9 weeks",
-        pricingReference: "From $9,500",
+        timeline: "10–14 days",
+        pricingReference: "From ₹40,000",
       },
     ],
   },
   {
     id: "growth-care",
     title: "Performance & Stewardship",
-    subtitle: "Measured engineering hygiene that keeps shipped products fast and reliable.",
+    subtitle: "Fast engineering diagnostics and dependable post-launch care with a 48-hour SLA.",
     services: [
       {
         name: "Performance & SEO audit",
         description:
-          "A concrete engineering teardown of bundle bloat, Core Web Vitals bottlenecks, metadata gaps, and crawlability issues.",
-        deliverables: ["CWV diagnostic report", "Prioritized fix backlog", "Implementation optional"],
-        timeline: "1–2 weeks",
-        pricingReference: "From $2,400",
+          "A concrete, prioritized engineering report tracing Core Web Vitals bottlenecks, bundle bloat, and technical SEO gaps blocking search visibility.",
+        deliverables: ["CWV & bundle-bloat trace", "Technical SEO & schema audit", "Prioritized fix list"],
+        timeline: "48 hours",
+        pricingReference: "From ₹8,000",
       },
       {
         name: "Ongoing maintenance",
         description:
-          "Dependable post-launch care — security updates, uptime checks, and scoped monthly refinements without starting a new contract.",
-        deliverables: ["Security patches", "Uptime & error checks", "Monthly change bank"],
-        timeline: "Monthly",
-        pricingReference: "From $650/month",
+          "Dependable post-launch stewardship — security patches, uptime and delivery monitoring, and a monthly bank of scoped refinements without a fresh contract each time.",
+        deliverables: ["Security & dependency patches", "Uptime & delivery monitoring", "Monthly change bank"],
+        timeline: "Monthly retainer (48h SLA)",
+        pricingReference: "From ₹6,000/month",
       },
       {
         name: "Deployment & infrastructure",
         description:
-          "Clean domain cutovers, SSL, CI/CD pipelines, transactional email verification, and rollback-safe production releases.",
+          "Clean domain cutovers, SSL, CI/CD pipelines, transactional email SPF/DKIM verification, and rollback-safe production releases.",
         deliverables: ["CI/CD configuration", "DNS & email SPF/DKIM", "Runbook documentation"],
-        timeline: "1 week",
+        timeline: "24–48 hours",
         pricingReference: "Included or standalone",
       },
     ],
@@ -133,7 +137,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         description:
           "Integrating structured LLM extraction, search, or document classification where deterministic rules fall short.",
         deliverables: ["Evaluation harness", "Prompt & schema guardrails", "Cost & latency limits"],
-        timeline: "3–6 weeks",
+        timeline: "1–3 weeks",
         pricingReference: "Scoped per workflow",
       },
       {
@@ -141,7 +145,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         description:
           "Connecting CRM, billing, email, and internal tools via reliable webhooks and background jobs to eliminate copy-paste ops.",
         deliverables: ["Webhook pipelines", "Idempotent job handlers", "Failure alerting"],
-        timeline: "2–5 weeks",
+        timeline: "1–2 weeks",
         pricingReference: "Scoped per workflow",
       },
     ],

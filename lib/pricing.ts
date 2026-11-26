@@ -20,8 +20,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
       {
         name: "Brand identity",
         slug: "brand-identity",
-        startingAt: "$6,500",
-        timeline: "3–4 weeks",
+        startingAt: "₹25,000",
+        timeline: "7–10 days",
         idealFor: "Early-stage teams needing an authoritative visual baseline.",
         description:
           "A complete visual system for a business that needs to look credible now, not eventually.",
@@ -35,8 +35,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
       {
         name: "Brand strategy + identity",
         slug: "brand-strategy-identity",
-        startingAt: "$18,000",
-        timeline: "6–8 weeks",
+        startingAt: "₹65,000",
+        timeline: "2–3 weeks",
         idealFor: "Companies repositioning before a major product or market push.",
         description:
           "For a rebrand where positioning and messaging are still open questions, not just the visuals.",
@@ -55,8 +55,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
       {
         name: "Landing page",
         slug: "landing-page",
-        startingAt: "$3,200",
-        timeline: "2–3 weeks",
+        startingAt: "₹14,000",
+        timeline: "3–4 days",
         idealFor: "Product launches, waitlists, or focused campaign destinations.",
         description: "One focused page, built around a single clear decision.",
         includes: [
@@ -69,8 +69,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
       {
         name: "Business or portfolio website",
         slug: "business-website",
-        startingAt: "$9,500",
-        timeline: "5–8 weeks",
+        startingAt: "₹40,000",
+        timeline: "10–14 days",
         idealFor: "Studios, advisories, and teams replacing generic templates.",
         description: "A custom multi-page site — not a theme with your logo dropped in.",
         includes: [
@@ -83,8 +83,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
       {
         name: "E-commerce",
         slug: "ecommerce",
-        startingAt: "$16,000",
-        timeline: "8–12 weeks",
+        startingAt: "₹65,000",
+        timeline: "2–3 weeks",
         idealFor: "Independent brands moving past off-the-shelf theme ceilings.",
         description: "A storefront engineered around your actual product, not template clutter.",
         includes: [
@@ -97,8 +97,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
       {
         name: "Custom web application",
         slug: "custom-web-app",
-        startingAt: "$24,000",
-        timeline: "8–14 weeks",
+        startingAt: "₹1,10,000",
+        timeline: "3–5 weeks",
         idealFor: "Teams replacing fragile spreadsheets or building proprietary tools.",
         description: "Purpose-built software for a specific workflow, not an adapted template.",
         includes: [
@@ -116,8 +116,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
       {
         name: "Performance & SEO audit",
         slug: "performance-seo-audit",
-        startingAt: "$2,400",
-        timeline: "1–2 weeks",
+        startingAt: "₹8,000",
+        timeline: "48 hours",
         idealFor: "Live sites experiencing sluggish loads or weak search indexing.",
         description:
           "A concrete, prioritized engineering report of what is actually slowing a site down or hiding it from search.",
@@ -130,8 +130,8 @@ export const PRICING_GROUPS: PricingGroup[] = [
       {
         name: "Ongoing maintenance",
         slug: "maintenance",
-        startingAt: "$650/month",
-        timeline: "Monthly retainer",
+        startingAt: "₹6,000/month",
+        timeline: "Monthly retainer (48h SLA)",
         idealFor: "Shipped products requiring steady updates without agency overhead.",
         description:
           "Dependable post-launch stewardship — dependency updates, monitoring, and scoped refinements without a fresh contract each time.",

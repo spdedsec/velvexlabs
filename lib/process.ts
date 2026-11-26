@@ -29,14 +29,14 @@ export const PROCESS_PHASES: ProcessPhase[] = [
     number: "01",
     title: "Alignment & Direction",
     objective:
-      "Establish commercial goals, technical constraints, and clear scope before a single pixel or line of application code is written.",
+      "Establish commercial goals, technical constraints, and fixed scope before a single pixel or line of application code is written.",
     steps: [
       {
         number: "01",
         phaseId: "phase-alignment",
         phaseLabel: "Alignment",
         title: "Discovery",
-        duration: "Days 1–4",
+        duration: "Day 1",
         summary:
           "We start with the business mechanics, not a moodboard — clarifying what success looks like, who uses the product, and which constraints are real.",
         activities: [
@@ -45,7 +45,7 @@ export const PROCESS_PHASES: ProcessPhase[] = [
           "Success criteria and scope boundary definition",
         ],
         clientInput:
-          "One 60-minute kickoff call plus existing docs, analytics access, or brand assets.",
+          "One focused kickoff call plus existing docs, analytics access, or brand assets.",
         deliverables: ["Project brief & scope lock", "Technical constraint inventory"],
       },
       {
@@ -53,7 +53,7 @@ export const PROCESS_PHASES: ProcessPhase[] = [
         phaseId: "phase-alignment",
         phaseLabel: "Alignment",
         title: "Research",
-        duration: "Week 1–2",
+        duration: "Days 1–2",
         summary:
           "Focused competitive review, audience behavior analysis, and domain checks so decisions rest on evidence rather than taste alone.",
         activities: [
@@ -70,7 +70,7 @@ export const PROCESS_PHASES: ProcessPhase[] = [
         phaseId: "phase-alignment",
         phaseLabel: "Alignment",
         title: "Strategy",
-        duration: "Week 2",
+        duration: "Days 2–3",
         summary:
           "Positioning, sitemap, and technical architecture locked upfront — resolving priority trade-offs while changes are still cheap.",
         activities: [
@@ -89,14 +89,14 @@ export const PROCESS_PHASES: ProcessPhase[] = [
     number: "02",
     title: "Structure & Visual System",
     objective:
-      "Validate hierarchy, copy, and interaction logic in low fidelity first, then build a cohesive design token system across every state.",
+      "Validate hierarchy, copy, and interaction logic in low fidelity first, then lock a cohesive design token system across every state.",
     steps: [
       {
         number: "04",
         phaseId: "phase-design",
         phaseLabel: "Design",
         title: "Wireframing",
-        duration: "Week 3",
+        duration: "Design Gate A",
         summary:
           "Deliberately unstyled layout blueprints testing page flow, content density, and user paths before visual polish masks structural flaws.",
         activities: [
@@ -113,7 +113,7 @@ export const PROCESS_PHASES: ProcessPhase[] = [
         phaseId: "phase-design",
         phaseLabel: "Design",
         title: "System Design",
-        duration: "Weeks 4–5",
+        duration: "Design Gate B",
         summary:
           "Full typographic scale, color tokens, surface hierarchy, and interactive component states designed directly alongside engineering feasibility.",
         activities: [
@@ -139,16 +139,16 @@ export const PROCESS_PHASES: ProcessPhase[] = [
         phaseId: "phase-engineering",
         phaseLabel: "Engineering",
         title: "Development",
-        duration: "Weeks 6–8",
+        duration: "Build Sprint",
         summary:
           "Modular, type-safe implementation built section by section in a live staging environment you can inspect throughout the build.",
         activities: [
           "Semantic HTML, TypeScript, and modular component architecture",
           "CMS, payment, or API route wiring with server-side validation",
-          "Continuous deployment to password-free or private preview URLs",
+          "Continuous deployment to private preview URLs",
         ],
         clientInput:
-          "Weekly async walkthrough reviews on live staging builds.",
+          "Async walkthrough reviews on live staging builds.",
         deliverables: ["Live staging build", "Clean, documented Git repository"],
       },
       {
@@ -156,7 +156,7 @@ export const PROCESS_PHASES: ProcessPhase[] = [
         phaseId: "phase-engineering",
         phaseLabel: "Engineering",
         title: "Testing & QA",
-        duration: "Week 9",
+        duration: "Pre-Launch Gate",
         summary:
           "Cross-browser, keyboard, screen-reader, and Core Web Vitals verification executed before launch rather than patched after.",
         activities: [
@@ -182,13 +182,13 @@ export const PROCESS_PHASES: ProcessPhase[] = [
         phaseId: "phase-launch",
         phaseLabel: "Launch",
         title: "Deployment",
-        duration: "Launch Week",
+        duration: "Launch Window",
         summary:
           "Controlled DNS cutover, environment secret verification, redirect mapping, and rollback readiness so launch day stays quiet.",
         activities: [
           "Production environment, SSL, and DNS cutover",
           "301 redirect verification and search console submission",
-          "Post-deploy smoke checks across forms, APIs, and analytics",
+          "Post-deploy smoke checks across forms, APIs, and tracking",
         ],
         clientInput:
           "Registrar/hosting access confirmation during the scheduled cutover window.",
@@ -199,13 +199,13 @@ export const PROCESS_PHASES: ProcessPhase[] = [
         phaseId: "phase-launch",
         phaseLabel: "Launch",
         title: "Stewardship",
-        duration: "Ongoing (Optional)",
+        duration: "Monthly · 48h SLA",
         summary:
-          "Optional maintenance for dependency security, uptime monitoring, and incremental iteration — offered cleanly, never forced.",
+          "Optional maintenance for dependency security, uptime monitoring, and incremental iteration — offered cleanly from ₹6,000/month, never forced.",
         activities: [
           "Monthly dependency & security patch reviews",
-          "Core Web Vitals regression monitoring",
-          "Scoped feature additions and editorial layout expansions",
+          "Uptime, delivery, and Core Web Vitals regression monitoring",
+          "Monthly bank of scoped engineering changes with a 48h SLA",
         ],
         clientInput:
           "Async requests whenever priorities shift or new initiatives launch.",
@@ -222,9 +222,9 @@ export const WORKING_PRINCIPLES: WorkingPrinciple[] = [
       "Written updates, recorded walkthroughs, and live preview links replace status-check calls. Calls happen when a real decision benefits from live discussion.",
   },
   {
-    title: "Staging links from week one of build",
+    title: "Staging links from day one of build",
     detail:
-      "You never wait until the final week to click around the actual product. Every milestone ships to a real preview URL for direct feedback.",
+      "You never wait until final delivery to click around the actual product. Every milestone ships to a live preview URL for direct feedback.",
   },
   {
     title: "Single-team accountability",

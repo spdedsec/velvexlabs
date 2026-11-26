@@ -22,18 +22,18 @@ export const PROJECT_TYPES = [
 ] as const;
 
 export const BUDGET_RANGES = [
-  "Under $5,000",
-  "$5,000 – $12,000",
-  "$12,000 – $25,000",
-  "$25,000+",
-  "Ongoing monthly care",
+  "Under ₹15,000",
+  "₹15,000 – ₹40,000",
+  "₹40,000 – ₹75,000",
+  "₹75,000 – ₹1,25,000+",
+  "Ongoing monthly care (₹6,000/mo+)",
   "Not sure yet",
 ] as const;
 
 export const TIMELINE_OPTIONS = [
-  "As soon as possible",
-  "Within 1 month",
-  "1–3 months",
+  "48 hours – 1 week",
+  "1–2 weeks",
+  "2–5 weeks",
   "Flexible / exploratory",
 ] as const;
 
@@ -63,12 +63,12 @@ export const FAQ_ITEMS = [
   {
     question: "What does a typical project cost?",
     answer:
-      "Scope dictates price — a focused landing page starts around $3,200, multi-page brand and web builds start at $9,500, and custom web applications start at $24,000. We provide a written fixed quote after a brief discovery call.",
+      "Scope sets the investment — Performance & SEO audits start at ₹8,000, landing pages at ₹14,000, brand identity at ₹25,000, custom business or portfolio sites at ₹40,000, e-commerce or brand strategy + identity builds at ₹65,000, and custom web applications at ₹1,10,000. Ongoing maintenance starts at ₹6,000/month. We issue a fixed written quote after discovery.",
   },
   {
     question: "How long does a project take?",
     answer:
-      "Focused landing pages or audits wrap in 1–3 weeks. Full custom websites typically take 5–8 weeks, and custom applications or e-commerce builds take 8–14 weeks depending on integrations.",
+      "Performance & SEO audits deliver in 48 hours. Focused landing pages take 3–4 days, brand identity systems take 7–10 days, business websites take 10–14 days, e-commerce and strategy + identity builds take 2–3 weeks, and custom web applications take 3–5 weeks.",
   },
   {
     question: "Do you work with clients outside your own time zone?",
@@ -83,6 +83,6 @@ export const FAQ_ITEMS = [
   {
     question: "Do you offer ongoing support after launch?",
     answer:
-      "Yes, as an optional monthly arrangement covering security updates, uptime checks, and scoped refinements. If your internal team wants to take everything over at launch, we document the handoff cleanly.",
+      "Yes — as an optional ₹6,000/month retainer with a 48-hour SLA covering security patches, uptime and delivery monitoring, and a monthly bank of scoped refinements. If your team prefers to manage everything in-house at launch, we hand over complete documentation cleanly.",
   },
 ];

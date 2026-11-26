@@ -37,7 +37,7 @@
   }
 
   body {
-    @apply bg-paper text-ink font-body text-body antialiased transition-colors duration-200;
+    @apply bg-paper text-ink font-body text-body antialiased transition-colors duration-300;
     overflow-x: hidden;
   }
 
@@ -78,15 +78,145 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-3 border border-ink bg-ink px-6 py-3 font-mono text-caption uppercase tracking-[0.14em] text-paper transition-all duration-200 ease-editorial hover:border-walnut-dark hover:bg-walnut-dark active:scale-[0.985];
+    @apply inline-flex items-center justify-center gap-3 border border-ink bg-ink px-6 py-3 font-mono text-caption uppercase tracking-[0.14em] text-paper transition-all duration-200 ease-editorial hover:border-walnut-dark hover:bg-walnut-dark hover:-translate-y-px active:translate-y-0 active:scale-[0.985];
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-3 border border-ink px-6 py-3 font-mono text-caption uppercase tracking-[0.14em] text-ink transition-all duration-200 ease-editorial hover:bg-ink hover:text-paper active:scale-[0.985];
+    @apply inline-flex items-center justify-center gap-3 border border-ink px-6 py-3 font-mono text-caption uppercase tracking-[0.14em] text-ink transition-all duration-200 ease-editorial hover:bg-ink hover:text-paper hover:-translate-y-px active:translate-y-0 active:scale-[0.985];
   }
 
   .link-underline {
     @apply underline decoration-rule underline-offset-4 transition-colors duration-200 hover:text-walnut hover:decoration-walnut;
+  }
+
+  /* Subtle hairline accent trace on interactive rows and cards */
+  .row-trace {
+    position: relative;
+  }
+
+  .row-trace::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 1px;
+    width: 100%;
+    background: rgb(var(--color-walnut));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .row-trace:hover::after,
+  .row-trace:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Defined page-switch entrance and hairline route progress bar */
+  .route-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 80;
+    background: rgb(var(--color-walnut));
+    transform-origin: left center;
+    pointer-events: none;
+    animation: route-sweep 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .page-switch-enter {
+    animation: page-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-rise {
+    animation: hero-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .dossier-swap {
+    animation: dossier-swap 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Progressive scroll reveal — visible unless tagged pending below fold */
+  .reveal-block {
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-block[data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .reveal-block[data-reveal="visible"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  details[open] > p {
+    animation: details-open 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes route-sweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.95;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0.01;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dossier-swap {
+  from {
+    opacity: 0.25;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes details-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -102,5 +232,14 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal-block[data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .route-progress {
+    display: none;
   }
 }

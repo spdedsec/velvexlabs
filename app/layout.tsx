@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { RouteTransition } from "@/components/RouteTransition";
 import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/contact";
 import "./globals.css";
 
@@ -96,7 +97,7 @@ export default function RootLayout({
         />
         <SiteHeader />
         <div id="main-content" className="flex-1 pt-20">
-          {children}
+          <RouteTransition>{children}</RouteTransition>
         </div>
         <SiteFooter />
       </body>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PROCESS_PHASES } from "@/lib/process";
 import { PRICING_GROUPS } from "@/lib/pricing";
+import { Reveal } from "@/components/Reveal";
 
 const FEATURED_TIERS = [
   PRICING_GROUPS[0]!.tiers[0]!,
@@ -35,31 +36,32 @@ export function WorkflowPreview() {
             </div>
 
             <div className="mt-10 grid gap-6 border-t border-rule pt-10 md:grid-cols-2 xl:grid-cols-4">
-              {PROCESS_PHASES.map((phase) => (
-                <Link
-                  key={phase.id}
-                  href={`/process#${phase.id}`}
-                  className="group flex flex-col justify-between border border-rule bg-surface/40 p-6 transition-colors duration-200 hover:border-walnut"
-                >
-                  <div>
-                    <div className="flex items-center justify-between font-mono text-caption text-sage tabular-nums">
-                      <span>Phase {phase.number}</span>
-                      <span>{phase.steps.length} stages</span>
+              {PROCESS_PHASES.map((phase, idx) => (
+                <Reveal key={phase.id} delayMs={idx * 60}>
+                  <Link
+                    href={`/process#${phase.id}`}
+                    className="group flex h-full flex-col justify-between border border-rule bg-surface/40 p-6 transition-all duration-200 ease-editorial hover:-translate-y-0.5 hover:border-walnut"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between font-mono text-caption text-sage tabular-nums">
+                        <span>Phase {phase.number}</span>
+                        <span>{phase.steps.length} stages</span>
+                      </div>
+                      <h3 className="mt-4 font-display text-2xl text-ink transition-colors group-hover:text-walnut">
+                        {phase.title}
+                      </h3>
+                      <p className="mt-3 text-body text-ink-muted">{phase.objective}</p>
                     </div>
-                    <h3 className="mt-4 font-display text-2xl text-ink transition-colors group-hover:text-walnut">
-                      {phase.title}
-                    </h3>
-                    <p className="mt-3 text-body text-ink-muted">{phase.objective}</p>
-                  </div>
 
-                  <ul className="mt-6 space-y-1 border-t border-rule pt-4 font-mono text-caption text-ink/80">
-                    {phase.steps.map((step) => (
-                      <li key={step.number} className="tabular-nums">
-                        {step.number} — {step.title}
-                      </li>
-                    ))}
-                  </ul>
-                </Link>
+                    <ul className="mt-6 space-y-1 border-t border-rule pt-4 font-mono text-caption text-ink/80">
+                      {phase.steps.map((step) => (
+                        <li key={step.number} className="tabular-nums">
+                          {step.number} — {step.title}
+                        </li>
+                      ))}
+                    </ul>
+                  </Link>
+                </Reveal>
               ))}
             </div>
 

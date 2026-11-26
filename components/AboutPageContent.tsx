@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 
 const PRINCIPLES = [
   {
@@ -88,8 +89,8 @@ export function AboutPageContent() {
               What every build ships with by default.
             </h2>
             <div className="mt-8 grid gap-px border border-rule bg-rule sm:grid-cols-2">
-              {ENGINEERING_STANDARDS.map((item) => (
-                <div key={item.label} className="bg-paper p-6 sm:p-8">
+              {ENGINEERING_STANDARDS.map((item, idx) => (
+                <Reveal key={item.label} delayMs={idx * 55} className="bg-paper p-6 sm:p-8">
                   <p className="font-mono text-caption uppercase tracking-[0.16em] text-sage">
                     {item.label}
                   </p>
@@ -97,7 +98,7 @@ export function AboutPageContent() {
                     {item.metric}
                   </p>
                   <p className="mt-3 text-body text-ink-muted">{item.note}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>

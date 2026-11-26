@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PROCESS_PHASES, WORKING_PRINCIPLES } from "@/lib/process";
 import { PROCESS_SECTIONS } from "@/lib/sections";
 import { RunningHead } from "@/components/RunningHead";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Working Flow",
@@ -71,11 +72,11 @@ export default function ProcessPage() {
                 </div>
 
                 <div className="space-y-8">
-                  {phase.steps.map((step) => (
-                    <article
-                      key={step.number}
-                      className="border border-rule bg-surface/40 p-6 sm:p-8"
-                    >
+                  {phase.steps.map((step, stepIndex) => (
+                    <Reveal key={step.number} delayMs={stepIndex * 60}>
+                      <article
+                        className="border border-rule bg-surface/40 p-6 transition-colors duration-200 hover:border-walnut/60 sm:p-8"
+                      >
                       <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
                         <div className="flex items-baseline gap-4">
                           <span className="font-mono text-caption text-sage tabular-nums">
@@ -134,7 +135,8 @@ export default function ProcessPage() {
                           </ul>
                         </div>
                       </div>
-                    </article>
+                      </article>
+                    </Reveal>
                   ))}
                 </div>
               </div>

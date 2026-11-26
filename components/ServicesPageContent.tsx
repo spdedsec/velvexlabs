@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SERVICE_GROUPS } from "@/lib/services";
+import { Reveal } from "@/components/Reveal";
 
 export function ServicesPageContent() {
   return (
@@ -50,9 +51,10 @@ export function ServicesPageContent() {
               </div>
 
               <ul className="divide-y divide-rule border-y border-rule">
-                {group.services.map((service) => (
+                {group.services.map((service, idx) => (
                   <li key={service.name} className="py-8">
-                    <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_14rem]">
+                    <Reveal delayMs={idx * 45}>
+                      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_14rem]">
                       <div>
                         <h3 className="font-display text-2xl text-ink">
                           {service.name}
@@ -79,13 +81,14 @@ export function ServicesPageContent() {
 
                         <Link
                           href={`/contact?service=${encodeURIComponent(service.name)}`}
-                          className="inline-flex items-center justify-between border border-ink px-4 py-2 font-mono text-caption uppercase tracking-[0.14em] text-ink transition-colors duration-200 hover:bg-ink hover:text-paper active:scale-[0.985]"
+                          className="inline-flex items-center justify-between border border-ink px-4 py-2 font-mono text-caption uppercase tracking-[0.14em] text-ink transition-all duration-200 hover:bg-ink hover:text-paper active:scale-[0.985]"
                         >
                           <span>Inquire</span>
                           <span aria-hidden="true">↗</span>
                         </Link>
                       </div>
-                    </div>
+                      </div>
+                    </Reveal>
                   </li>
                 ))}
               </ul>

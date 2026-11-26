@@ -67,7 +67,7 @@ export function JournalIndexContent() {
           <li key={post.slug}>
             <Link
               href={`/journal/${post.slug}`}
-              className="group grid gap-5 py-10 lg:grid-cols-[15rem_minmax(0,1fr)_auto] lg:items-baseline lg:gap-12"
+              className="row-trace group grid gap-5 py-10 lg:grid-cols-[15rem_minmax(0,1fr)_auto] lg:items-baseline lg:gap-12"
             >
               <div className="space-y-1 font-mono text-caption uppercase tracking-wider text-ink-muted tabular-nums">
                 <p className="text-sage">
@@ -77,7 +77,7 @@ export function JournalIndexContent() {
               </div>
 
               <div>
-                <h2 className="font-display text-2xl text-ink transition-colors duration-200 group-hover:text-walnut sm:text-3xl">
+                <h2 className="font-display text-2xl text-ink transition-all duration-200 ease-editorial group-hover:translate-x-1 group-hover:text-walnut sm:text-3xl">
                   {post.title}
                 </h2>
                 <p className="mt-3 max-w-prose text-body text-ink-muted">
@@ -85,7 +85,7 @@ export function JournalIndexContent() {
                 </p>
               </div>
 
-              <span className="font-mono text-caption uppercase tracking-wider text-ink-muted transition-colors group-hover:text-walnut">
+              <span className="font-mono text-caption uppercase tracking-wider text-ink-muted transition-all duration-200 group-hover:translate-x-1 group-hover:text-walnut">
                 {post.readingTime} →
               </span>
             </Link>

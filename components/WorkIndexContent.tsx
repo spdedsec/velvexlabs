@@ -78,7 +78,7 @@ export function WorkIndexContent() {
                   href={`/work/${project.slug}`}
                   onPointerEnter={() => setSelectedSlug(project.slug)}
                   onFocus={() => setSelectedSlug(project.slug)}
-                  className={`group grid gap-3 py-6 transition-colors duration-200 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6 ${
+                  className={`row-trace group grid gap-3 py-6 transition-colors duration-200 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6 ${
                     isActive ? "bg-surface/40 px-3 -mx-3" : ""
                   }`}
                 >
@@ -88,7 +88,7 @@ export function WorkIndexContent() {
 
                   <div>
                     <div className="flex flex-wrap items-baseline gap-3">
-                      <span className="font-display text-2xl text-ink transition-colors duration-200 group-hover:text-walnut sm:text-3xl">
+                      <span className="font-display text-2xl text-ink transition-all duration-200 ease-editorial group-hover:translate-x-1 group-hover:text-walnut sm:text-3xl">
                         {project.name}
                       </span>
                       <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-sage">
@@ -105,7 +105,7 @@ export function WorkIndexContent() {
                     <span>{project.year}</span>
                     <span
                       aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-1 group-hover:text-walnut"
+                      className="transition-transform duration-200 ease-editorial group-hover:translate-x-1.5 group-hover:text-walnut"
                     >
                       →
                     </span>
@@ -118,70 +118,72 @@ export function WorkIndexContent() {
 
         <aside
           aria-label="Project specification preview"
-          className="hidden border border-rule bg-surface/65 p-7 lg:sticky lg:top-28 lg:block"
+          className="hidden border border-rule bg-surface/65 p-7 transition-colors duration-200 hover:border-walnut/60 lg:sticky lg:top-28 lg:block"
         >
-          <div className="flex items-center justify-between border-b border-rule pb-4 font-mono text-caption uppercase tracking-[0.16em] text-ink-muted">
-            <span>{selectedProject.category === "client" ? "Client Work" : "Studio Study"}</span>
-            <span className="tabular-nums">{selectedProject.timeline}</span>
-          </div>
-
-          <h2 className="mt-5 font-display text-3xl text-ink">{selectedProject.name}</h2>
-          <p className="mt-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-sage">
-            {selectedProject.clientType}
-          </p>
-          <p className="mt-3 text-body text-ink-muted">{selectedProject.tagline}</p>
-
-          <div className="mt-6 border-t border-rule pt-5">
-            <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink-muted">
-              Scope &amp; Deliverables
-            </p>
-            <ul className="mt-3 space-y-1.5 text-sm text-ink/85">
-              {selectedProject.deliverables.map((item) => (
-                <li key={item} className="flex items-baseline gap-2">
-                  <span className="font-mono text-walnut">—</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-6 border-t border-rule pt-5">
-            <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink-muted">
-              Stack
-            </p>
-            <p className="mt-2 font-mono text-caption text-ink">
-              {selectedProject.stack.join(" · ")}
-            </p>
-          </div>
-
-          <div className="mt-6 border-t border-rule pt-5">
-            <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink-muted">
-              Palette Tokens
-            </p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              {selectedProject.palette.map((swatch) => (
-                <div key={swatch.hex} className="flex items-center gap-2">
-                  <span
-                    className="h-4 w-4 border border-rule"
-                    style={{ backgroundColor: swatch.hex }}
-                    aria-hidden="true"
-                  />
-                  <span className="font-mono text-[0.7rem] text-ink-muted">
-                    {swatch.label}
-                  </span>
-                </div>
-              ))}
+          <div key={selectedProject.slug} className="dossier-swap">
+            <div className="flex items-center justify-between border-b border-rule pb-4 font-mono text-caption uppercase tracking-[0.16em] text-ink-muted">
+              <span>{selectedProject.category === "client" ? "Client Work" : "Studio Study"}</span>
+              <span className="tabular-nums">{selectedProject.timeline}</span>
             </div>
-          </div>
 
-          <div className="mt-7 border-t border-rule pt-5">
-            <Link
-              href={`/work/${selectedProject.slug}`}
-              className="btn-outline w-full justify-between"
-            >
-              <span>Open case study</span>
-              <span aria-hidden="true">↗</span>
-            </Link>
+            <h2 className="mt-5 font-display text-3xl text-ink">{selectedProject.name}</h2>
+            <p className="mt-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-sage">
+              {selectedProject.clientType}
+            </p>
+            <p className="mt-3 text-body text-ink-muted">{selectedProject.tagline}</p>
+
+            <div className="mt-6 border-t border-rule pt-5">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink-muted">
+                Scope &amp; Deliverables
+              </p>
+              <ul className="mt-3 space-y-1.5 text-sm text-ink/85">
+                {selectedProject.deliverables.map((item) => (
+                  <li key={item} className="flex items-baseline gap-2">
+                    <span className="font-mono text-walnut">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6 border-t border-rule pt-5">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink-muted">
+                Stack
+              </p>
+              <p className="mt-2 font-mono text-caption text-ink">
+                {selectedProject.stack.join(" · ")}
+              </p>
+            </div>
+
+            <div className="mt-6 border-t border-rule pt-5">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink-muted">
+                Palette Tokens
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                {selectedProject.palette.map((swatch) => (
+                  <div key={swatch.hex} className="flex items-center gap-2">
+                    <span
+                      className="h-4 w-4 border border-rule transition-transform duration-200 hover:scale-110"
+                      style={{ backgroundColor: swatch.hex }}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-[0.7rem] text-ink-muted">
+                      {swatch.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-7 border-t border-rule pt-5">
+              <Link
+                href={`/work/${selectedProject.slug}`}
+                className="btn-outline w-full justify-between"
+              >
+                <span>Open case study</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
           </div>
         </aside>
       </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 
 const PILLARS = [
   {
@@ -34,27 +35,29 @@ export function HomePracticeSection() {
           </div>
 
           <div>
-            <h2 className="max-w-3xl text-display-lg text-ink">
-              We don&apos;t separate <em className="italic font-normal">design</em> from{" "}
-              <em className="italic font-normal">engineering</em>.
-            </h2>
+            <Reveal>
+              <h2 className="max-w-3xl text-display-lg text-ink">
+                We don&apos;t separate <em className="italic font-normal">design</em> from{" "}
+                <em className="italic font-normal">engineering</em>.
+              </h2>
 
-            <p className="mt-6 max-w-prose text-body-lg text-ink-muted">
-              Most quality leaks out of digital products in the handoff between
-              the people who draw an interface and the people expected to make it
-              work in a browser. Keeping both in one small practice keeps the
-              work coherent and fast.
-            </p>
+              <p className="mt-6 max-w-prose text-body-lg text-ink-muted">
+                Most quality leaks out of digital products in the handoff between
+                the people who draw an interface and the people expected to make it
+                work in a browser. Keeping both in one small practice keeps the
+                work coherent and fast.
+              </p>
+            </Reveal>
 
             <div className="mt-12 grid gap-8 border-t border-rule pt-10 md:grid-cols-3">
-              {PILLARS.map((pillar) => (
-                <div key={pillar.index} className="space-y-3">
+              {PILLARS.map((pillar, i) => (
+                <Reveal key={pillar.index} delayMs={i * 70} className="space-y-3">
                   <span className="font-mono text-caption text-sage tabular-nums">
                     {pillar.index}
                   </span>
                   <h3 className="font-display text-xl text-ink">{pillar.title}</h3>
                   <p className="text-body text-ink-muted">{pillar.detail}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
 

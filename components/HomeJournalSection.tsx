@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { JOURNAL_POSTS } from "@/lib/journal";
+import { Reveal } from "@/components/Reveal";
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
@@ -33,32 +34,35 @@ export function HomeJournalSection() {
             </div>
 
             <ul className="mt-10 divide-y divide-rule border-y border-rule">
-              {JOURNAL_POSTS.map((post) => (
+              {JOURNAL_POSTS.map((post, idx) => (
                 <li key={post.slug}>
-                  <Link
-                    href={`/journal/${post.slug}`}
-                    className="group grid gap-4 py-7 sm:grid-cols-[11rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
-                  >
-                    <span className="font-mono text-caption uppercase tracking-wider text-ink-muted tabular-nums">
-                      {post.category} · {formatDate(post.date)}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-2xl text-ink transition-colors duration-200 group-hover:text-walnut">
-                        {post.title}
-                      </h3>
-                      <p className="mt-2 max-w-prose text-body text-ink-muted">
-                        {post.excerpt}
-                      </p>
-                    </div>
-                    <span className="font-mono text-caption text-ink-muted group-hover:text-walnut">
-                      {post.readingTime} →
-                    </span>
-                  </Link>
+                  <Reveal delayMs={idx * 60}>
+                    <Link
+                      href={`/journal/${post.slug}`}
+                      className="row-trace group grid gap-4 py-7 sm:grid-cols-[11rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
+                    >
+                      <span className="font-mono text-caption uppercase tracking-wider text-ink-muted tabular-nums">
+                        {post.category} · {formatDate(post.date)}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-2xl text-ink transition-all duration-200 ease-editorial group-hover:translate-x-1 group-hover:text-walnut">
+                          {post.title}
+                        </h3>
+                        <p className="mt-2 max-w-prose text-body text-ink-muted">
+                          {post.excerpt}
+                        </p>
+                      </div>
+                      <span className="font-mono text-caption text-ink-muted transition-all duration-200 group-hover:translate-x-1 group-hover:text-walnut">
+                        {post.readingTime} →
+                      </span>
+                    </Link>
+                  </Reveal>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-16 border border-rule bg-surface/70 p-8 sm:p-12">
+            <Reveal>
+              <div className="mt-16 border border-rule bg-surface/70 p-8 sm:p-12">
               <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-xl">
                   <p className="eyebrow">Next step</p>
@@ -80,7 +84,8 @@ export function HomeJournalSection() {
                   </Link>
                 </div>
               </div>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>

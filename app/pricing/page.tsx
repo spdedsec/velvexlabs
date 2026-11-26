@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PRICING_GROUPS, PRICING_STANDARDS } from "@/lib/pricing";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -43,11 +44,11 @@ export default function PricingPage() {
               </h2>
 
               <div className="divide-y divide-rule border-y border-rule">
-                {group.tiers.map((tier) => (
-                  <div
-                    key={tier.slug}
-                    className="grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_15rem]"
-                  >
+                {group.tiers.map((tier, idx) => (
+                  <Reveal key={tier.slug} delayMs={idx * 45}>
+                    <div
+                      className="grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_15rem]"
+                    >
                     <div>
                       <div className="flex flex-wrap items-baseline gap-3">
                         <h3 className="font-display text-2xl text-ink">
@@ -96,7 +97,8 @@ export default function PricingPage() {
                         <span aria-hidden="true">↗</span>
                       </Link>
                     </div>
-                  </div>
+                    </div>
+                  </Reveal>
                 ))}
               </div>
             </div>

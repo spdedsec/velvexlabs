@@ -14,36 +14,53 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
+          justifyContent: "space-between",
+          padding: "76px 84px",
           backgroundColor: "#F2EDE4",
-          backgroundImage:
-            "linear-gradient(155deg, rgba(107,81,66,0.08) 0%, rgba(107,81,66,0.2) 100%)",
+          border: "1px solid #C9BEA8",
         }}
       >
         <div
           style={{
-            fontSize: 26,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            fontSize: 22,
             letterSpacing: 4,
             textTransform: "uppercase",
-            color: "#646B54",
-            marginBottom: 28,
+            color: "#5C644C",
           }}
         >
-          Velvex Labs
+          <span>Velvex Labs</span>
+          <span style={{ color: "#625C55" }}>velvexlabs.in</span>
         </div>
+
         <div
           style={{
-            fontSize: 68,
-            lineHeight: 1.08,
+            fontSize: 72,
+            lineHeight: 1.06,
             color: "#1F1B16",
-            maxWidth: 920,
+            maxWidth: 960,
           }}
         >
           Design and engineering, one discipline.
         </div>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            borderTop: "1px solid #C9BEA8",
+            paddingTop: 28,
+            fontSize: 22,
+            color: "#625C55",
+          }}
+        >
+          <span>Brand Systems · Web Architecture · Custom Applications</span>
+          <span style={{ color: "#6B5142" }}>hello@velvexlabs.in</span>
+        </div>
       </div>
     ),
-    { ...size }
+    { ...size },
   );
 }

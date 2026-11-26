@@ -1,7 +1,9 @@
 import { RunningHead } from "@/components/RunningHead";
 import { Hero } from "@/components/Hero";
-import { DisciplineSection } from "@/components/DisciplineSection";
-import { EvidenceSection } from "@/components/EvidenceSection";
+import { HomePracticeSection } from "@/components/HomePracticeSection";
+import { SelectedWork } from "@/components/SelectedWork";
+import { WorkflowPreview } from "@/components/WorkflowPreview";
+import { HomeJournalSection } from "@/components/HomeJournalSection";
 import { HOME_SECTIONS } from "@/lib/sections";
 
 export default function HomePage() {
@@ -9,11 +11,11 @@ export default function HomePage() {
     <>
       <RunningHead sections={HOME_SECTIONS} />
       <main>
-        <section id="intro">
-          <Hero />
-        </section>
-        <DisciplineSection />
-        <EvidenceSection />
+        <Hero />
+        <HomePracticeSection />
+        <SelectedWork />
+        <WorkflowPreview />
+        <HomeJournalSection />
       </main>
     </>
   );

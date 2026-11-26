@@ -1,9 +1,11 @@
 export type PricingTier = {
   name: string;
+  slug: string;
   startingAt: string;
+  timeline: string;
+  idealFor: string;
   description: string;
   includes: string[];
-  slug: string;
 };
 
 export type PricingGroup = {
@@ -19,95 +21,141 @@ export const PRICING_GROUPS: PricingGroup[] = [
         name: "Brand identity",
         slug: "brand-identity",
         startingAt: "$6,500",
+        timeline: "3–4 weeks",
+        idealFor: "Early-stage teams needing an authoritative visual baseline.",
         description:
           "A complete visual system for a business that needs to look credible now, not eventually.",
         includes: [
           "Logo system — primary, secondary, mark",
-          "Color and type system",
-          "Brand guidelines",
-          "Core asset library",
+          "Color and type token system",
+          "Practical brand usage guidelines",
+          "Core vector & web asset library",
         ],
       },
       {
         name: "Brand strategy + identity",
         slug: "brand-strategy-identity",
         startingAt: "$18,000",
+        timeline: "6–8 weeks",
+        idealFor: "Companies repositioning before a major product or market push.",
         description:
-          "For a rebrand where positioning is still an open question, not just the visuals.",
+          "For a rebrand where positioning and messaging are still open questions, not just the visuals.",
         includes: [
           "Positioning and messaging workshop",
-          "Competitive and market research",
-          "Full identity system",
+          "Competitive and audience research",
+          "Full identity and typographic system",
           "Comprehensive brand guidelines",
         ],
       },
     ],
   },
   {
-    title: "Design & development",
+    title: "Design & engineering",
     tiers: [
       {
         name: "Landing page",
         slug: "landing-page",
         startingAt: "$3,200",
-        description: "One focused page, built around a single decision.",
-        includes: ["Single-page design and build", "Copywriting support", "Mobile-first responsive build"],
+        timeline: "2–3 weeks",
+        idealFor: "Product launches, waitlists, or focused campaign destinations.",
+        description: "One focused page, built around a single clear decision.",
+        includes: [
+          "Single-page design and semantic build",
+          "Copy structure & hierarchy review",
+          "Mobile-first responsive layout",
+          "Validated contact or lead integration",
+        ],
       },
       {
         name: "Business or portfolio website",
         slug: "business-website",
         startingAt: "$9,500",
+        timeline: "5–8 weeks",
+        idealFor: "Studios, advisories, and teams replacing generic templates.",
         description: "A custom multi-page site — not a theme with your logo dropped in.",
         includes: [
           "5–12 custom-designed pages",
-          "CMS for self-managed content",
-          "SEO fundamentals built in",
-          "Accessibility to WCAG AA",
+          "CMS setup for self-managed content",
+          "Technical SEO & structured data built in",
+          "WCAG AA contrast and keyboard accessibility",
         ],
       },
       {
         name: "E-commerce",
         slug: "ecommerce",
         startingAt: "$16,000",
-        description: "A storefront designed around your actual product, not a generic template.",
+        timeline: "8–12 weeks",
+        idealFor: "Independent brands moving past off-the-shelf theme ceilings.",
+        description: "A storefront engineered around your actual product, not template clutter.",
         includes: [
           "Custom storefront design and build",
-          "Checkout and payment integration",
-          "Product and inventory management setup",
-          "Performance budget enforced pre-launch",
+          "Checkout, cart state, and payment wiring",
+          "Product and inventory workflow setup",
+          "Strict pre-launch performance budget",
         ],
       },
       {
         name: "Custom web application",
         slug: "custom-web-app",
         startingAt: "$24,000",
+        timeline: "8–14 weeks",
+        idealFor: "Teams replacing fragile spreadsheets or building proprietary tools.",
         description: "Purpose-built software for a specific workflow, not an adapted template.",
         includes: [
           "Product design and technical architecture",
-          "Custom application build",
-          "Third-party integrations as needed",
-          "Testing across devices and browsers",
+          "Custom frontend & API implementation",
+          "Database, auth, and third-party integrations",
+          "Cross-browser and end-to-end QA",
         ],
       },
     ],
   },
   {
-    title: "Growth & care",
+    title: "Performance & care",
     tiers: [
       {
         name: "Performance & SEO audit",
         slug: "performance-seo-audit",
         startingAt: "$2,400",
-        description: "A concrete, prioritized list of what's actually slowing a site down or hiding it from search.",
-        includes: ["Core Web Vitals review", "Technical SEO audit", "Prioritized fix list with estimates"],
+        timeline: "1–2 weeks",
+        idealFor: "Live sites experiencing sluggish loads or weak search indexing.",
+        description:
+          "A concrete, prioritized engineering report of what is actually slowing a site down or hiding it from search.",
+        includes: [
+          "Core Web Vitals & bundle-bloat trace",
+          "Technical SEO & schema audit",
+          "Prioritized fix list with effort estimates",
+        ],
       },
       {
         name: "Ongoing maintenance",
         slug: "maintenance",
         startingAt: "$650/month",
-        description: "Ongoing care after launch — updates, monitoring, and small changes without a new project each time.",
-        includes: ["Security and dependency updates", "Uptime monitoring", "A monthly bank of small change requests"],
+        timeline: "Monthly retainer",
+        idealFor: "Shipped products requiring steady updates without agency overhead.",
+        description:
+          "Dependable post-launch stewardship — dependency updates, monitoring, and scoped refinements without a fresh contract each time.",
+        includes: [
+          "Security and dependency patches",
+          "Uptime and delivery monitoring",
+          "Monthly bank of scoped engineering changes",
+        ],
       },
     ],
+  },
+];
+
+export const PRICING_STANDARDS = [
+  {
+    label: "Payment structure",
+    detail: "40% at kickoff, 30% on approved design system, 30% prior to production launch.",
+  },
+  {
+    label: "Fixed-quote policy",
+    detail: "Every project receives a written fixed-fee proposal after discovery — zero surprise hourly overruns.",
+  },
+  {
+    label: "Full ownership",
+    detail: "100% of source repositories, design assets, and domain infrastructure transfer to you on completion.",
   },
 ];

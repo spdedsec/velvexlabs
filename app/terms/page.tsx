@@ -1,76 +1,149 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPageLayout } from "@/components/legal/LegalPageLayout";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Terms",
+  title: "Terms of Use",
+  description:
+    "Terms governing use of the Velvex Labs website, intellectual property, and client engagement precedence.",
 };
 
 export default function TermsPage() {
   return (
     <LegalPageLayout
-      eyebrow="Legal"
+      eyebrow="Legal & Terms"
       title="Terms of Use"
-      effectiveDate="[Insert launch date]"
+      summary="Plain terms governing use of velvexlabs.in. Client commissions are always governed by a separate written statement of work that supersedes this general site notice."
+      effectiveDate="November 26, 2026"
+      lastUpdated="November 26, 2026"
       sections={[
         {
-          heading: "Use of this site",
+          id: "use-of-site",
+          heading: "Permitted use of this site",
           body: (
             <p>
-              This website is provided for informational purposes —
-              learning about Velvex Labs, our work, and how to get in touch.
-              You agree not to misuse the site, including attempting to
-              disrupt its normal operation or access it through automated
-              means beyond standard web crawling.
+              This website is operated by <strong>Velvex Labs</strong> to share
+              information about our capabilities, working methodology, selected
+              case studies, and contact channels. You may browse, link to, and
+              reference pages for legitimate evaluation of our studio. You agree
+              not to disrupt site availability, probe non-public endpoints,
+              submit automated spam through{" "}
+              <code className="font-mono text-caption text-ink">
+                /api/contact
+              </code>
+              , or scrape content at abusive request rates.
             </p>
           ),
         },
         {
-          heading: "Intellectual property",
+          id: "intellectual-property",
+          heading: "Intellectual property & study attribution",
+          body: (
+            <>
+              <p>
+                All original editorial copy, typography pairings, design tokens,
+                code architecture, and essays published on{" "}
+                <span className="font-mono text-ink">velvexlabs.in</span> remain
+                the intellectual property of Velvex Labs unless explicitly
+                credited otherwise.
+              </p>
+              <p>
+                Client names and trademarks shown in client commissions belong to
+                their respective owners. Projects labeled{" "}
+                <strong>Concept</strong> or <strong>Studio Study</strong> on our{" "}
+                <Link href="/work" className="text-walnut link-underline">
+                  Work archive
+                </Link>{" "}
+                are internal architectural explorations created by Velvex Labs
+                to demonstrate methodology and do not imply endorsement by
+                unrelated third-party organizations.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "client-engagements",
+          heading: "Client engagements & contract precedence",
           body: (
             <p>
-              All content on this site — including case studies, written
-              work, and visual design — is the property of Velvex Labs
-              unless otherwise credited, and may not be reproduced without
-              permission.
+              Nothing on this website — including indicative starting prices on
+              our{" "}
+              <Link href="/pricing" className="text-walnut link-underline">
+                Pricing page
+              </Link>{" "}
+              or typical timelines in our{" "}
+              <Link href="/process" className="text-walnut link-underline">
+                Working Flow
+              </Link>{" "}
+              — constitutes a binding offer. All commercial engagements are
+              governed exclusively by a mutually signed Statement of Work or
+              Master Services Agreement covering deliverables, intellectual
+              property assignment, payment milestones, and acceptance criteria.
             </p>
           ),
         },
         {
-          heading: "Client engagements",
+          id: "disclaimers",
+          heading: "Accuracy & availability disclaimer",
           body: (
             <p>
-              These terms govern use of this website only. Actual client
-              projects are governed by a separate signed agreement covering
-              scope, payment, and deliverables, which takes precedence over
-              anything on this site.
+              This site and its published essays are provided on an
+              &ldquo;as-is&rdquo; and &ldquo;as-available&rdquo; basis for
+              general informational purposes. While we keep scope descriptions,
+              availability status, and technical articles accurate and current,
+              we make no warranties regarding uninterrupted uptime or suitability
+              for a particular unexamined use case.
             </p>
           ),
         },
         {
+          id: "liability",
           heading: "Limitation of liability",
           body: (
             <p>
-              This site is provided as-is. Velvex Labs is not liable for
-              any damages arising from use of this site to the fullest
-              extent permitted by law. [This clause should be reviewed and
-              finalized with a lawyer before publishing.]
+              To the maximum extent permitted by applicable law, Velvex Labs is
+              not liable for indirect, incidental, consequential, or lost-profit
+              damages arising solely from visiting or relying on general
+              informational content on this website. Liability for contracted
+              client deliverables is governed solely by the applicable signed
+              client agreement.
             </p>
           ),
         },
         {
-          heading: "Changes to these terms",
+          id: "third-party-links",
+          heading: "External links & modifications",
           body: (
             <p>
-              We may update these terms from time to time. Continued use of
-              the site after changes constitutes acceptance of the updated
-              terms.
+              This website contains links to external profiles and services (such
+              as social channels). We do not control and are not responsible for
+              third-party content or privacy practices. We may update these
+              Terms of Use periodically by revising the &ldquo;Last
+              updated&rdquo; date above; continued use constitutes acceptance of
+              the revised terms.
             </p>
           ),
         },
         {
-          heading: "Contact",
-          body: <p>Questions about these terms can be sent to {CONTACT_EMAIL}.</p>,
+          id: "contact",
+          heading: "Questions & legal notices",
+          body: (
+            <p>
+              Any questions regarding these Terms of Use or our{" "}
+              <Link href="/privacy" className="text-walnut link-underline">
+                Privacy Policy
+              </Link>{" "}
+              should be sent to{" "}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="text-walnut link-underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+          ),
         },
       ]}
     />

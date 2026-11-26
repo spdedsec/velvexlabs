@@ -20,5 +20,8 @@ test-results/
 *.swp
 .vscode/
 
+# TypeScript incremental cache
+*.tsbuildinfo
+
 # local notes
 validation_notes.md

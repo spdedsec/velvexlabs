@@ -2,15 +2,13 @@ import type { Metadata } from "next";
 import { Fraunces, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import { MotionCursor } from "@/components/MotionCursor";
-import { PageTransition } from "@/components/PageTransition";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/contact";
 import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
-  axes: ["opsz", "SOFT", "WONK"],
+  axes: ["opsz", "SOFT"],
   display: "swap",
 });
 
@@ -34,19 +32,19 @@ export const metadata: Metadata = {
     template: "%s — Velvex Labs",
   },
   description:
-    "Velvex Labs designs and builds digital products for teams who care how things are made, not just how they look.",
+    "Velvex Labs designs and builds digital products, brand systems, and custom web applications for teams who value structural craft over decoration.",
   openGraph: {
     type: "website",
     siteName: "Velvex Labs",
     title: "Velvex Labs — Design and engineering, one discipline",
     description:
-      "Velvex Labs designs and builds digital products for teams who care how things are made, not just how they look.",
+      "Velvex Labs designs and builds digital products, brand systems, and custom web applications for teams who value structural craft over decoration.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Velvex Labs",
     description:
-      "Velvex Labs designs and builds digital products for teams who care how things are made, not just how they look.",
+      "Velvex Labs designs and builds digital products, brand systems, and custom web applications.",
   },
   robots: {
     index: true,
@@ -59,8 +57,10 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Velvex Labs",
   url: "https://velvexlabs.in",
+  email: CONTACT_EMAIL,
+  sameAs: SOCIAL_LINKS.map((item) => item.href),
   description:
-    "A studio that designs and develops digital products — branding, web design, and development treated as one discipline.",
+    "An independent design and engineering studio treating brand identity, web design, and software architecture as one discipline.",
 };
 
 export default function RootLayout({
@@ -72,6 +72,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${fraunces.variable} ${instrumentSans.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
     >
       <head>
         <script
@@ -81,17 +82,22 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-ink focus:bg-paper focus:px-4 focus:py-2 focus:font-mono focus:text-caption focus:uppercase focus:tracking-wider focus:text-ink"
+        >
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <SmoothScroll />
-        <MotionCursor />
-        <PageTransition />
         <SiteHeader />
-        {children}
+        <div id="main-content" className="flex-1 pt-20">
+          {children}
+        </div>
         <SiteFooter />
       </body>
     </html>

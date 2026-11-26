@@ -1,112 +1,130 @@
-"use client";
-
 import Link from "next/link";
-import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const PRINCIPLES = [
   {
-    title: "Quality over quantity",
+    index: "01",
+    title: "Quality over volume",
     description:
-      "We take on fewer projects than we could, because attention is the actual resource we're selling.",
+      "We take fewer commissions than our schedule could theoretically hold, because unhurried attention is the primary thing you hire a studio for.",
   },
   {
+    index: "02",
     title: "Design and engineering, together",
     description:
-      "The same people who make a decision also have to build it — no handoff where intent gets lost.",
+      "The person deciding how typography scales and how states transition is also accountable for how cleanly the code ships.",
   },
   {
-    title: "Simplicity is a discipline",
+    index: "03",
+    title: "Restraint is harder than addition",
     description:
-      "Restraint takes more work than adding another feature. We'd rather do the work.",
+      "Removing unnecessary chrome, bloated dependencies, and decorative noise takes more deliberate work than stacking another section onto a page.",
+  },
+];
+
+const ENGINEERING_STANDARDS = [
+  {
+    metric: "Server-first",
+    label: "Rendering model",
+    note: "Static generation and Server Components by default; client JavaScript reserved strictly for real interactive state.",
+  },
+  {
+    metric: "WCAG AA",
+    label: "Contrast & keyboard",
+    note: "Every foreground/background pair verified above 4.5:1 across both paper light mode and charcoal dark mode.",
+  },
+  {
+    metric: "Zero bloat",
+    label: "Dependency discipline",
+    note: "No scroll hijacking, no unused component libraries, no full-screen loading curtains masking slow bundles.",
+  },
+  {
+    metric: "100% yours",
+    label: "Code & asset ownership",
+    note: "Clean Git repositories, documented environment config, and full domain control transferred on completion.",
   },
 ];
 
 export function AboutPageContent() {
-  const root = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    const element = root.current;
-    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const context = gsap.context(() => {
-      gsap.fromTo(
-        ".about-intro > *",
-        { y: 32, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power4.out" },
-      );
-
-      gsap.fromTo(
-        ".about-copy p",
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".about-copy", start: "top 82%", once: true },
-        },
-      );
-
-      gsap.fromTo(
-        ".principle-row",
-        { x: -24, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".principles", start: "top 80%", once: true },
-        },
-      );
-
-      gsap.to(".about-index", {
-        yPercent: 100,
-        scrollTrigger: { trigger: ".principles", start: "top bottom", end: "bottom top", scrub: 1 },
-      });
-    }, element);
-
-    return () => context.revert();
-  }, []);
-
   return (
-    <main ref={root} className="mx-auto max-w-[92rem] px-6 pb-32 pt-16 lg:px-12 lg:pt-24">
-      <div className="about-intro max-w-5xl">
-        <p className="font-mono text-caption uppercase tracking-[0.22em] text-sage">About</p>
-        <h1 className="mt-4 max-w-5xl text-display-lg text-ink">A studio still small enough to obsess over each project.</h1>
+    <main className="container-editorial pb-28 pt-12 lg:pt-20">
+      <div className="max-w-4xl">
+        <p className="eyebrow">About</p>
+        <h1 className="mt-4 text-display-lg text-ink">
+          A studio deliberately small enough to obsess over every detail.
+        </h1>
       </div>
 
-      <div className="mt-16 grid gap-14 lg:mt-32 lg:grid-cols-[16rem_minmax(0,42rem)] lg:gap-12">
-        <p className="font-mono text-caption uppercase tracking-wider text-ink-muted">The short version</p>
-        <div className="about-copy max-w-prose space-y-5 text-body-lg text-ink/70">
+      <div className="mt-16 grid gap-12 border-t border-rule pt-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
+        <p className="font-mono text-caption uppercase tracking-[0.14em] text-ink-muted">
+          The short version
+        </p>
+        <div className="max-w-prose space-y-5 text-body-lg text-ink/85">
           <p>
-            Velvex Labs is a young studio, and we&apos;re small on purpose. Past a certain size, quality and headcount start pulling against each other — more hands usually means more handoffs, and handoffs are where craft quietly leaks out of a project.
+            Velvex Labs is an independent studio built around a simple premise:
+            past a certain team size, headcount and craft pull in opposite
+            directions. More layers mean more handoffs, and handoffs are where
+            decisions quietly dilute.
           </p>
           <p>
-            We work across branding, design, and development, and we treat those as one discipline rather than three departments. A decision about layout is also a decision about performance. A decision about typography is also a decision about load time. Splitting those into separate phases, handled by separate people, tends to produce work where neither half is quite right.
+            We work across brand identity, interface design, and production
+            engineering as one unified discipline. A layout choice is also a
+            loading budget; a typographic scale is also an accessibility
+            decision.
           </p>
           <p>
-            We&apos;d rather stay small and take fewer projects than grow past the point where we can still pay attention to all of them.
+            Staying small lets senior practitioners stay hands-on from the first
+            architecture call through production cutover.
           </p>
         </div>
       </div>
 
-      <section className="principles relative mt-24 border-t border-rule pt-12 lg:mt-40 lg:pt-20">
-        <span className="about-index pointer-events-none absolute right-0 top-4 font-display text-[8rem] leading-none text-walnut/10 lg:text-[13rem]" aria-hidden="true">03</span>
-        <div className="relative z-10 grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
-          <h2 className="font-display text-display-md text-ink">What we believe</h2>
-          <ul className="divide-y divide-rule border-t border-rule">
-            {PRINCIPLES.map((principle, index) => (
-              <li key={principle.title} className="principle-row grid gap-3 py-7 opacity-0 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6">
-                <span className="font-mono text-caption text-sage">0{index + 1}</span>
+      <section className="mt-20 border-t border-rule pt-12">
+        <div className="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
+          <p className="font-mono text-caption uppercase tracking-[0.14em] text-ink-muted">
+            Engineering baseline
+          </p>
+          <div>
+            <h2 className="text-display-md text-ink">
+              What every build ships with by default.
+            </h2>
+            <div className="mt-8 grid gap-px border border-rule bg-rule sm:grid-cols-2">
+              {ENGINEERING_STANDARDS.map((item) => (
+                <div key={item.label} className="bg-paper p-6 sm:p-8">
+                  <p className="font-mono text-caption uppercase tracking-[0.16em] text-sage">
+                    {item.label}
+                  </p>
+                  <p className="mt-2 font-display text-3xl text-ink">
+                    {item.metric}
+                  </p>
+                  <p className="mt-3 text-body text-ink-muted">{item.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-20 border-t border-rule pt-12">
+        <div className="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
+          <h2 className="font-mono text-caption uppercase tracking-[0.14em] text-ink-muted">
+            What we believe
+          </h2>
+          <ul className="divide-y divide-rule border-y border-rule">
+            {PRINCIPLES.map((principle) => (
+              <li
+                key={principle.title}
+                className="grid gap-3 py-8 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-6"
+              >
+                <span className="font-mono text-caption text-sage tabular-nums">
+                  {principle.index}
+                </span>
                 <div>
-                  <p className="font-display text-2xl text-ink">{principle.title}</p>
-                  <p className="mt-2 max-w-prose text-body text-ink/70">{principle.description}</p>
+                  <h3 className="font-display text-2xl text-ink">
+                    {principle.title}
+                  </h3>
+                  <p className="mt-2 max-w-prose text-body text-ink-muted">
+                    {principle.description}
+                  </p>
                 </div>
               </li>
             ))}
@@ -114,13 +132,14 @@ export function AboutPageContent() {
         </div>
       </section>
 
-      <div className="mt-16 border-t border-rule pt-12">
-        <Link
-          href="/contact"
-          data-magnetic
-          className="magnetic-link group inline-flex items-center gap-4 border border-ink px-6 py-3 font-mono text-caption uppercase tracking-wider text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
-        >
-          Get in touch <span className="transition-transform duration-300 group-hover:translate-x-1">↗</span>
+      <div className="mt-14 flex flex-wrap items-center gap-4">
+        <Link href="/process" className="btn-primary">
+          <span>See our working flow</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+        <Link href="/contact" className="btn-outline">
+          <span>Get in touch</span>
+          <span aria-hidden="true">↗</span>
         </Link>
       </div>
     </main>

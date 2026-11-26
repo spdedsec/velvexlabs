@@ -8,27 +8,81 @@ export const CONTACT_EMAIL = "hello@velvexlabs.in";
 export const CONTACT_DESTINATION_EMAIL = "spdedsec@hotmail.com";
 
 export const AVAILABILITY_NOTE =
-  "Currently booking new projects for Q4 2026.";
+  "Booking select client engagements for Q4 2026 & Q1 2027.";
+
+export const PROJECT_TYPES = [
+  "Branding & visual identity",
+  "Website design & development",
+  "Custom web application",
+  "E-commerce",
+  "Performance & SEO audit",
+  "Ongoing maintenance",
+  "Automation & AI integration",
+  "Something else",
+] as const;
+
+export const BUDGET_RANGES = [
+  "Under $5,000",
+  "$5,000 – $12,000",
+  "$12,000 – $25,000",
+  "$25,000+",
+  "Ongoing monthly care",
+  "Not sure yet",
+] as const;
+
+export const TIMELINE_OPTIONS = [
+  "As soon as possible",
+  "Within 1 month",
+  "1–3 months",
+  "Flexible / exploratory",
+] as const;
+
+export const SERVICE_TO_PROJECT_TYPE: Record<string, string> = {
+  Branding: "Branding & visual identity",
+  "Brand identity": "Branding & visual identity",
+  "Brand strategy + identity": "Branding & visual identity",
+  "Website design": "Website design & development",
+  "Website development": "Website design & development",
+  "Website design & development": "Website design & development",
+  "Portfolio & business websites": "Website design & development",
+  "Business or portfolio website": "Website design & development",
+  "Landing page": "Website design & development",
+  "Landing pages": "Website design & development",
+  "Website redesign": "Website design & development",
+  "Custom web application": "Custom web application",
+  "Custom web applications": "Custom web application",
+  "E-commerce": "E-commerce",
+  "Performance & SEO audit": "Performance & SEO audit",
+  "Ongoing maintenance": "Ongoing maintenance",
+  "Deployment & infrastructure": "Something else",
+  "AI integration": "Automation & AI integration",
+  "Workflow automation": "Automation & AI integration",
+};
 
 export const FAQ_ITEMS = [
   {
     question: "What does a typical project cost?",
     answer:
-      "It depends entirely on scope — a landing page and a custom web application aren't comparable. We give a fixed quote after the discovery call, once we understand what's actually needed, not before.",
+      "Scope dictates price — a focused landing page starts around $3,200, multi-page brand and web builds start at $9,500, and custom web applications start at $24,000. We provide a written fixed quote after a brief discovery call.",
   },
   {
     question: "How long does a project take?",
     answer:
-      "A focused landing page can be a few weeks. A full brand and site build is usually measured in months, since we don't compress the process to hit an arbitrary deadline.",
+      "Focused landing pages or audits wrap in 1–3 weeks. Full custom websites typically take 5–8 weeks, and custom applications or e-commerce builds take 8–14 weeks depending on integrations.",
   },
   {
     question: "Do you work with clients outside your own time zone?",
     answer:
-      "Yes — most of our communication happens asynchronously regardless of location, with calls scheduled for overlap when it's useful.",
+      "Yes. Our workflow is designed to be async-first with written milestone briefs and live staging links, supplemented by overlapping video calls for kickoff and key reviews.",
+  },
+  {
+    question: "Who owns the code and design files after launch?",
+    answer:
+      "You do. Upon final payment, the complete Git repository, design tokens, assets, and deployment configuration belong outright to your team.",
   },
   {
     question: "Do you offer ongoing support after launch?",
     answer:
-      "Yes, as an optional maintenance arrangement. Not every client needs it, and we'd rather say so than sell it by default.",
+      "Yes, as an optional monthly arrangement covering security updates, uptime checks, and scoped refinements. If your internal team wants to take everything over at launch, we document the handoff cleanly.",
   },
 ];
